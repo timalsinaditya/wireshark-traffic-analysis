@@ -1,0 +1,14 @@
+interface: en0
+hardware_port: Wi-Fi
+mac: 2e:9b:f1:ed:87:46
+ipv4: 192.168.1.215
+netmask: 0xffffff00
+ipv6_global: 2603:6081:24f0:19d0:1866:352:c520:593f
+mtu: 1500
+media: autoselect
+default_gateway: 192.168.1.1
+default_route_interface: en0
+dns_servers: 192.168.1.1,2603:6081:24f0:19d0::1
+start_time_local: 2026-12-07 15:58:39 EST
+location: Home, Raleigh NC, Wi-Fi
+os: macOS 26.6.2

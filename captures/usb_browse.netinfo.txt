@@ -1,0 +1,14 @@
+interface: en7
+hardware_port: iPhone USB
+mac: ee:81:50:a5:52:96
+ipv4: 172.20.10.2
+netmask: 0xfffffff0
+ipv6_global: 2600:383:2b80:d39:14e0:7251:8d74:2e93
+mtu: 1500
+media: autoselect <full-duplex>
+default_gateway: 172.20.10.1
+default_route_interface: en7
+dns_servers: 172.20.10.1,fe80::ec81:50ff:fe5a:b364%en7
+start_time_local: 2026-12-07 15:45:18 EST
+location: Home, Raleigh NC, iPhone USB
+os: macOS 26.6.2

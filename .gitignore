@@ -1,0 +1,12 @@
+# Raw traces: too large for GitHub (>100 MB per file) and they contain full
+# packet contents of the author's own traffic. Re-create them with run_all.sh.
+captures/*.pcapng
+captures/*.pcap
+captures/*.tsv
+
+# Build / local artifacts
+*.zip
+overleaf_report/*.backup.tex
+__pycache__/
+*.pyc
+.DS_Store

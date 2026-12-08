@@ -1,0 +1,1376 @@
+[
+  {
+    "scenario": "wifi_browse",
+    "local_ip": "192.168.1.215",
+    "general": {
+      "packets": 154226,
+      "bytes": 170398903,
+      "duration_s": 599.1657559871674,
+      "avg_pkt_rate_pps": 257.40122571908654,
+      "avg_throughput_Mbps": 2.275148755379131,
+      "mean_frame_len_B": 1104.8649579188982,
+      "peak_1s_Mbps": 62.67408,
+      "down_up_byte_ratio": 37.72044504172437
+    },
+    "protocol_mix": {
+      "packets": {
+        "TCP": 101769,
+        "TLS": 47222,
+        "DNS": 2048,
+        "QUIC": 982,
+        "MDNS": 738,
+        "UDP": 545,
+        "Other": 355,
+        "HTTP": 178,
+        "ICMPv6": 177,
+        "SSDP": 94,
+        "ARP": 82,
+        "ICMP": 36
+      },
+      "bytes": {
+        "TCP": 101186911,
+        "TLS": 67291047,
+        "DNS": 279584,
+        "QUIC": 626185,
+        "MDNS": 268546,
+        "UDP": 147014,
+        "Other": 481204,
+        "HTTP": 71943,
+        "ICMPv6": 20803,
+        "SSDP": 18538,
+        "ARP": 3864,
+        "ICMP": 3264
+      },
+      "pkt_%": {
+        "TCP": 65.98692827409127,
+        "TLS": 30.618702423715845,
+        "DNS": 1.3279213621568349,
+        "QUIC": 0.6367279187685604,
+        "MDNS": 0.4785185377303438,
+        "UDP": 0.3533775109255249,
+        "Other": 0.23018168142855291,
+        "HTTP": 0.11541504026558427,
+        "ICMPv6": 0.11476664116296863,
+        "SSDP": 0.060949515645870346,
+        "ARP": 0.05316872641448264,
+        "ICMP": 0.02334236769416311
+      },
+      "byte_%": {
+        "TCP": 59.38237231492036,
+        "TLS": 39.490305286765846,
+        "DNS": 0.16407617365940436,
+        "QUIC": 0.3674818258659799,
+        "MDNS": 0.15759843242652802,
+        "UDP": 0.08627637702573707,
+        "Other": 0.2823985316384343,
+        "HTTP": 0.0422203422283769,
+        "ICMPv6": 0.012208411928567404,
+        "SSDP": 0.010879178019121402,
+        "ARP": 0.0022676202322734437,
+        "ICMP": 0.0019155052893738407
+      }
+    },
+    "layer_counts": {
+      "Ethernet": 154226,
+      "IPv4": 25868,
+      "IPv6": 128275,
+      "ARP": 82,
+      "TCP": 149484,
+      "UDP": 4473,
+      "ICMP": 36,
+      "ICMPv6": 177,
+      "DNS": 2048,
+      "TLS": 47681,
+      "QUIC": 993,
+      "HTTP": 178
+    },
+    "transport": {
+      "TCP pkt_%": 96.92529145539662,
+      "TCP byte_%": 99.1942178172356,
+      "UDP pkt_%": 2.9002891859997666,
+      "UDP byte_%": 0.7931342140154506,
+      "QUIC pkt_%": 0.6438603088973325,
+      "QUIC byte_%": 0.3704718685894357,
+      "non-TCP/UDP pkt_%": 0.1744193586036077,
+      "non-TCP/UDP byte_%": 0.012647968748953742
+    },
+    "app_mix": {
+      "packets": {
+        "News (CNN/BBC/NYT)": 121125,
+        "GitHub": 9650,
+        "Apple / iCloud": 5972,
+        "Wikipedia": 3324,
+        "Other named web hosts": 4861,
+        "Plain-HTTP test sites": 1511,
+        "Google (other)": 443,
+        "Reddit": 737,
+        "Local services (mDNS/SSDP/NTP)": 832,
+        "DNS": 2048,
+        "Amazon / AWS": 651,
+        "Unidentified TCP/UDP": 2087,
+        "University site": 573,
+        "YouTube / Google Video": 116,
+        "Network control (ARP/ICMP/DHCP)": 295,
+        "Other": 1
+      },
+      "bytes": {
+        "News (CNN/BBC/NYT)": 146470136,
+        "GitHub": 11185638,
+        "Apple / iCloud": 5911745,
+        "Wikipedia": 2749258,
+        "Other named web hosts": 1573130,
+        "Plain-HTTP test sites": 602921,
+        "Google (other)": 388558,
+        "Reddit": 309400,
+        "Local services (mDNS/SSDP/NTP)": 287084,
+        "DNS": 279584,
+        "Amazon / AWS": 225360,
+        "Unidentified TCP/UDP": 189598,
+        "University site": 138069,
+        "YouTube / Google Video": 60471,
+        "Network control (ARP/ICMP/DHCP)": 27931,
+        "Other": 20
+      },
+      "pkt_%": {
+        "News (CNN/BBC/NYT)": 78.53734130431964,
+        "GitHub": 6.257051340240945,
+        "Apple / iCloud": 3.8722394408206138,
+        "Wikipedia": 2.155278617094394,
+        "Other named web hosts": 3.1518680378146358,
+        "Plain-HTTP test sites": 0.979731044052235,
+        "Google (other)": 0.2872408024587294,
+        "Reddit": 0.47787013862772815,
+        "Local services (mDNS/SSDP/NTP)": 0.5394680533762142,
+        "DNS": 1.3279213621568349,
+        "Amazon / AWS": 0.42210781580278295,
+        "Unidentified TCP/UDP": 1.3532089271588448,
+        "University site": 0.37153268579876286,
+        "YouTube / Google Video": 0.07521429590341447,
+        "Network control (ARP/ICMP/DHCP)": 0.19127773527161437,
+        "Other": 0.000648399102615642
+      },
+      "byte_%": {
+        "News (CNN/BBC/NYT)": 85.95720595689515,
+        "GitHub": 6.564383809442717,
+        "Apple / iCloud": 3.46935625518669,
+        "Wikipedia": 1.6134247061437947,
+        "Other named web hosts": 0.9232043002060876,
+        "Plain-HTTP test sites": 0.35382915581328594,
+        "Google (other)": 0.2280284633053066,
+        "Reddit": 0.18157393888856196,
+        "Local services (mDNS/SSDP/NTP)": 0.1684776104456494,
+        "DNS": 0.16407617365940436,
+        "Amazon / AWS": 0.13225437255309092,
+        "Unidentified TCP/UDP": 0.11126714823979823,
+        "University site": 0.08102693008534216,
+        "YouTube / Google Video": 0.0354879045201365,
+        "Network control (ARP/ICMP/DHCP)": 0.01639153745021469,
+        "Other": 1.1737164763320102e-05
+      }
+    },
+    "top_hosts_MB": {
+      "www.cnn.com": 131.854,
+      "www.bbc.com": 14.421,
+      "github.com": 11.073,
+      "www.apple.com": 5.375,
+      "www.wikipedia.org": 2.749,
+      "claude.ai": 0.89,
+      "storage.googleapis.com": 0.342,
+      "www.reddit.com": 0.309,
+      "httpforever.com": 0.284,
+      "www.amazon.com": 0.225
+    },
+    "frame_formats": {
+      "Ethernet II frames": 154225,
+      "EtherType IPv6 %": 83.17393418706435,
+      "EtherType IPv4 %": 16.772896741773383,
+      "EtherType ARP %": 0.05316907116226293
+    },
+    "mtu": {
+      "interface_mtu_B (netinfo)": 1500,
+      "largest_IP_datagram_received_B": 1500.0,
+      "largest_IP_datagram_sent_B": 1500.0,
+      "largest_frame_B": 1514,
+      "sent_frames_gt_1514 (TSO)": 0,
+      "received_frames_at_1514_%": 77.80915462223706
+    },
+    "length_pdf": {
+      "0-99": 24.95,
+      "100-199": 2.58,
+      "200-299": 0.26,
+      "300-399": 0.26,
+      "400-499": 0.15,
+      "500-599": 0.13,
+      "600-699": 0.06,
+      "700-799": 0.1,
+      "800-899": 0.08,
+      "900-999": 0.06,
+      "1000-1099": 0.06,
+      "1100-1199": 0.03,
+      "1200-1299": 0.47,
+      "1300-1399": 0.05,
+      "1400-1499": 11.78,
+      ">=1500": 58.98
+    },
+    "length_stats": {
+      "n": 154226,
+      "mean": 1104.8649579188982,
+      "std": 636.6864916016068,
+      "min": 20.0,
+      "median": 1514.0,
+      "p95": 1514.0,
+      "max": 1514.0
+    },
+    "jumbo_frames_gt1514": 0,
+    "iat_ms": {
+      "n": 154225,
+      "mean": 3.8850105753747277,
+      "std": 33.81712127816643,
+      "min": 0.0,
+      "median": 0.0021457672119140625,
+      "p95": 9.344863891601552,
+      "max": 3017.102003097534,
+      "cv": 8.704512026947214
+    },
+    "overhead": {
+      "tcp_header_bytes_%": 7.330658204198211,
+      "udp_header_bytes_%": 19.338479251079548,
+      "tcp_pure_ack_%": 24.468839474458807,
+      "header_bytes": 12652066.0,
+      "payload_bytes": 157725285.0,
+      "mean_ip_hdr_B": 20.0,
+      "mean_tcp_hdr_B": 32.25369939257713,
+      "ipv4_DF_set_%": 97.26302767898561
+    },
+    "tcp_options": {
+      "NOP": {
+        "all_tcp_%": 98.74033341360948,
+        "syn_%": 99.89177489177489
+      },
+      "MSS": {
+        "all_tcp_%": 0.6181263546600305,
+        "syn_%": 100.0
+      },
+      "Window Scale": {
+        "all_tcp_%": 0.6174573867437317,
+        "syn_%": 99.89177489177489
+      },
+      "SACK permitted": {
+        "all_tcp_%": 0.6174573867437317,
+        "syn_%": 99.89177489177489
+      },
+      "SACK": {
+        "all_tcp_%": 2.5848920285783095,
+        "syn_%": 0.0
+      },
+      "Timestamps": {
+        "all_tcp_%": 98.74033341360948,
+        "syn_%": 99.89177489177489
+      },
+      "MPTCP": {
+        "all_tcp_%": 0.0,
+        "syn_%": 0.0
+      },
+      "TFO": {
+        "all_tcp_%": 0.004013807497792406,
+        "syn_%": 0.6493506493506493
+      }
+    },
+    "tcp_fsm": {
+      "SYN \u2192 SYN/ACK \u2192 ACK (3-way)": {
+        "FIN both ways (4-way close)": 121,
+        "FIN then RST": 183,
+        "RST abort": 7,
+        "still open at capture end": 3
+      },
+      "SYN, no SYN/ACK (failed)": {
+        "FIN both ways (4-way close)": 0,
+        "FIN then RST": 0,
+        "RST abort": 0,
+        "still open at capture end": 38
+      },
+      "opened before capture": {
+        "FIN both ways (4-way close)": 6,
+        "FIN then RST": 8,
+        "RST abort": 2,
+        "still open at capture end": 15
+      }
+    },
+    "tcp_teardown": {
+      "graceful_FIN_close": 127,
+      "RST_close": 200,
+      "laptop_sends_first_FIN": 246,
+      "server_sends_first_FIN": 62
+    },
+    "tcp": {
+      "streams": 383,
+      "SYN": 610,
+      "SYN-ACK": 314,
+      "FIN": 684,
+      "RST": 241,
+      "handshake_success_%": 89.20454545454545,
+      "retransmission_%": 0.6448850713119798,
+      "fast_retransmission_%": 0.36391854646651145,
+      "duplicate_ack_%": 3.7602686575151854,
+      "out_of_order_%": 0.3672633860480051,
+      "lost_segment_%": 0.2629043911054026,
+      "handshake_rtt_ms": {
+        "n": 314,
+        "mean": 141.76228699410797,
+        "std": 591.5017911282055,
+        "min": 13.90695571899414,
+        "median": 28.76150608062744,
+        "p95": 112.89122104644774,
+        "max": 4118.560075759888
+      },
+      "ack_rtt_ms": {
+        "n": 24158,
+        "mean": 6.0537669923006865,
+        "std": 71.3192875731223,
+        "min": 0.009000000000000001,
+        "median": 0.051,
+        "p95": 31.75459999999999,
+        "max": 4118.56
+      },
+      "window_size_B": {
+        "n": 149484,
+        "mean": 251931.23218538438,
+        "std": 524123.8951709587,
+        "min": 0.0,
+        "median": 143872.0,
+        "p95": 777216.0,
+        "max": 4194240.0
+      }
+    },
+    "dns": {
+      "queries": 1032,
+      "responses": 1016,
+      "answered_%": 98.44961240310077,
+      "rcode": {
+        "NOERROR": 896,
+        "NXDOMAIN": 120
+      },
+      "qtype": {
+        "AAAA": 468,
+        "A": 360,
+        "PTR": 128,
+        "HTTPS": 76
+      },
+      "delay_ms": {
+        "n": 1016,
+        "mean": 39.59961122047244,
+        "std": 138.66256584207156,
+        "min": 1.8619999999999999,
+        "median": 21.496,
+        "p95": 86.66324999999999,
+        "max": 2187.2
+      }
+    },
+    "http": {
+      "requests": 89,
+      "methods": {
+        "GET": 89
+      },
+      "responses": 88,
+      "codes": {
+        "200": 69,
+        "403": 19
+      },
+      "ok_%": 77.52808988764045,
+      "delay_ms": {
+        "n": 88,
+        "mean": 110.00086363636363,
+        "std": 127.54877936985444,
+        "min": 27.32,
+        "median": 110.1825,
+        "p95": 247.44594999999987,
+        "max": 1090.576
+      }
+    },
+    "tls": {
+      "client_hello": 258,
+      "server_hello": 254,
+      "top_sni": {
+        "www.bbc.com": 19,
+        "www.wikipedia.org": 19,
+        "www.github.com": 19,
+        "github.com": 19,
+        "www.cnn.com": 19,
+        "www.ncsu.edu": 19,
+        "www.amazon.com": 19,
+        "www.reddit.com": 19,
+        "www.nytimes.com": 19,
+        "www.apple.com": 19
+      }
+    },
+    "arp": {
+      "requests": 41,
+      "replies": 41,
+      "gratuitous": 1,
+      "unanswered": 2,
+      "resolution_ms": {
+        "n": 23,
+        "mean": 16.352249228436015,
+        "std": 37.22511962967446,
+        "min": 0.03910064697265625,
+        "median": 0.08606910705566406,
+        "p95": 102.13763713836663,
+        "max": 144.93703842163086
+      }
+    },
+    "icmp": {
+      "types": {
+        "Echo request": 10,
+        "Echo reply": 10,
+        "Time exceeded": 9,
+        "Dest. unreachable (port)": 7
+      },
+      "echo_rtt_ms": {
+        "n": 10,
+        "mean": 22.474200000000003,
+        "std": 10.176701984871565,
+        "min": 7.074,
+        "median": 23.3745,
+        "p95": 36.47279999999999,
+        "max": 40.467
+      },
+      "icmpv6_types": {
+        "135": 61,
+        "136": 61,
+        "128": 20,
+        "129": 20,
+        "1": 11,
+        "134": 4
+      }
+    },
+    "hops": {
+      "hosts": 123,
+      "n": 123,
+      "mean": 10.447154471544716,
+      "std": 4.302502611486086,
+      "min": 0.0,
+      "median": 9.0,
+      "p95": 17.89999999999999,
+      "max": 22.0,
+      "initial_ttl": {
+        "64": 91,
+        "255": 20,
+        "128": 12
+      }
+    },
+    "config": {
+      "interface": "en0",
+      "hardware_port": "Wi-Fi",
+      "mac": "2e:9b:f1:ed:87:46",
+      "ipv4": "192.168.1.215",
+      "netmask": "0xffffff00",
+      "ipv6_global": "2603:6081:24f0:19d0:1866:352:c520:593f",
+      "mtu": "1500",
+      "media": "autoselect",
+      "default_gateway": "192.168.1.1",
+      "default_route_interface": "en0",
+      "dns_servers": "192.168.1.1,2603:6081:24f0:19d0::1",
+      "start_time_local": "2026-12-07 15:16:47 EST",
+      "location": "Home, Raleigh NC, Wi-Fi",
+      "os": "macOS 26.6.2"
+    }
+  },
+  {
+    "scenario": "wifi_youtube",
+    "local_ip": "192.168.1.215",
+    "general": {
+      "packets": 79544,
+      "bytes": 84727021,
+      "duration_s": 597.9780459403992,
+      "avg_pkt_rate_pps": 133.02160596031013,
+      "avg_throughput_Mbps": 1.1335134669267748,
+      "mean_frame_len_B": 1065.1591697676758,
+      "peak_1s_Mbps": 52.240056,
+      "down_up_byte_ratio": 28.054992352304744
+    },
+    "protocol_mix": {
+      "packets": {
+        "QUIC": 73577,
+        "TCP": 3195,
+        "TLS": 969,
+        "UDP": 486,
+        "DNS": 470,
+        "MDNS": 338,
+        "ICMPv6": 222,
+        "SSDP": 182,
+        "ARP": 53,
+        "Other": 46,
+        "NTP": 6
+      },
+      "bytes": {
+        "QUIC": 82642700,
+        "TCP": 1271109,
+        "TLS": 499014,
+        "UDP": 90512,
+        "DNS": 70373,
+        "MDNS": 91554,
+        "ICMPv6": 20043,
+        "SSDP": 33050,
+        "ARP": 2526,
+        "Other": 5480,
+        "NTP": 660
+      },
+      "pkt_%": {
+        "QUIC": 92.49849140098561,
+        "TCP": 4.016644875792014,
+        "TLS": 1.2181937041134467,
+        "UDP": 0.6109826008247008,
+        "DNS": 0.5908679472996078,
+        "MDNS": 0.4249220557175903,
+        "ICMPv6": 0.2790908176606658,
+        "SSDP": 0.22880418384793322,
+        "ARP": 0.06662978980187066,
+        "Other": 0.057829628884642464,
+        "NTP": 0.007542995071909886
+      },
+      "byte_%": {
+        "QUIC": 97.5399571761174,
+        "TCP": 1.500240401465313,
+        "TLS": 0.5889667712971993,
+        "UDP": 0.10682778519971804,
+        "DNS": 0.08305850857189939,
+        "MDNS": 0.10805761717976606,
+        "ICMPv6": 0.02365597157015588,
+        "SSDP": 0.03900762662244433,
+        "ARP": 0.002981339329751721,
+        "Other": 0.006467830374916639,
+        "NTP": 0.0007789722714315661
+      }
+    },
+    "layer_counts": {
+      "Ethernet": 79544,
+      "IPv4": 1437,
+      "IPv6": 78048,
+      "ARP": 53,
+      "TCP": 4164,
+      "UDP": 75100,
+      "ICMP": 0,
+      "ICMPv6": 222,
+      "DNS": 470,
+      "TLS": 1095,
+      "QUIC": 73578,
+      "HTTP": 0
+    },
+    "transport": {
+      "TCP pkt_%": 5.234838579905461,
+      "TCP byte_%": 2.0892071727625123,
+      "UDP pkt_%": 94.4131549834054,
+      "UDP byte_%": 97.8841708597308,
+      "QUIC pkt_%": 92.49974856683095,
+      "QUIC byte_%": 97.54011415083271,
+      "non-TCP/UDP pkt_%": 0.352006436689128,
+      "non-TCP/UDP byte_%": 0.026621967506682432
+    },
+    "app_mix": {
+      "packets": {
+        "YouTube / Google Video": 71784,
+        "Other named web hosts": 4000,
+        "Apple / iCloud": 1621,
+        "Google (other)": 337,
+        "Local services (mDNS/SSDP/NTP)": 526,
+        "DNS": 470,
+        "Unidentified TCP/UDP": 525,
+        "Network control (ARP/ICMP/DHCP)": 275,
+        "Other": 6
+      },
+      "bytes": {
+        "YouTube / Google Video": 81855847,
+        "Other named web hosts": 1727220,
+        "Apple / iCloud": 629293,
+        "Google (other)": 231441,
+        "Local services (mDNS/SSDP/NTP)": 125264,
+        "DNS": 70373,
+        "Unidentified TCP/UDP": 64894,
+        "Network control (ARP/ICMP/DHCP)": 22569,
+        "Other": 120
+      },
+      "pkt_%": {
+        "YouTube / Google Video": 90.24439304032988,
+        "Other named web hosts": 5.028663381273257,
+        "Apple / iCloud": 2.0378658352609875,
+        "Google (other)": 0.42366488987227197,
+        "Local services (mDNS/SSDP/NTP)": 0.6612692346374334,
+        "DNS": 0.5908679472996078,
+        "Unidentified TCP/UDP": 0.660012068792115,
+        "Network control (ARP/ICMP/DHCP)": 0.34572060746253647,
+        "Other": 0.007542995071909886
+      },
+      "byte_%": {
+        "YouTube / Google Video": 96.61126525385568,
+        "Other named web hosts": 2.0385704343364086,
+        "Apple / iCloud": 0.7427299963727038,
+        "Google (other)": 0.27316079010968647,
+        "Local services (mDNS/SSDP/NTP)": 0.14784421607364195,
+        "DNS": 0.08305850857189939,
+        "Unidentified TCP/UDP": 0.07659185845800008,
+        "Network control (ARP/ICMP/DHCP)": 0.026637310899907597,
+        "Other": 0.00014163132207846657
+      }
+    },
+    "top_hosts_MB": {
+      "rr3---sn-p5qlsnd6.googlevideo.com": 33.654,
+      "rr1---sn-qjp5q5-55.googlevideo.com": 23.315,
+      "rr2---sn-p5qlsn76.googlevideo.com": 21.079,
+      "www.youtube.com": 1.67,
+      "rr1---sn-qjp5q5-54.googlevideo.com": 1.652,
+      "claude.ai": 0.833,
+      "mask.icloud.com": 0.282,
+      "i.ytimg.com": 0.257,
+      "main.vscode-cdn.net": 0.219,
+      "yt3.ggpht.com": 0.176
+    },
+    "frame_formats": {
+      "Ethernet II frames": 79538,
+      "EtherType IPv6 %": 98.12668158616007,
+      "EtherType IPv4 %": 1.8066835977771631,
+      "EtherType ARP %": 0.06663481606276245
+    },
+    "mtu": {
+      "interface_mtu_B (netinfo)": 1500,
+      "largest_IP_datagram_received_B": 1500.0,
+      "largest_IP_datagram_sent_B": 1500.0,
+      "largest_frame_B": 1514,
+      "sent_frames_gt_1514 (TSO)": 0,
+      "received_frames_at_1514_%": 0.19954808228423862
+    },
+    "length_pdf": {
+      "0-99": 13.07,
+      "100-199": 3.01,
+      "200-299": 0.5,
+      "300-399": 0.21,
+      "400-499": 0.15,
+      "500-599": 0.17,
+      "600-699": 0.16,
+      "700-799": 0.16,
+      "800-899": 0.08,
+      "900-999": 0.15,
+      "1000-1099": 0.08,
+      "1100-1199": 0.09,
+      "1200-1299": 80.71,
+      "1300-1399": 0.19,
+      "1400-1499": 1.01,
+      ">=1500": 0.25
+    },
+    "length_stats": {
+      "n": 79544,
+      "mean": 1065.1591697676758,
+      "std": 435.9658318339618,
+      "min": 20.0,
+      "median": 1262.0,
+      "p95": 1262.0,
+      "max": 1514.0
+    },
+    "jumbo_frames_gt1514": 0,
+    "iat_ms": {
+      "n": 79543,
+      "mean": 7.517670265647501,
+      "std": 70.11595851379523,
+      "min": 0.0,
+      "median": 0.0019073486328125,
+      "p95": 4.671621322631825,
+      "max": 3485.214948654175,
+      "cv": 9.326820149880051
+    },
+    "overhead": {
+      "tcp_header_bytes_%": 18.798241704107568,
+      "udp_header_bytes_%": 5.604563667967607,
+      "tcp_pure_ack_%": 57.85302593659942,
+      "header_bytes": 4980860.0,
+      "payload_bytes": 79723605.0,
+      "mean_ip_hdr_B": 20.0,
+      "mean_tcp_hdr_B": 30.84918347742555,
+      "ipv4_DF_set_%": 70.91162143354211
+    },
+    "tcp_options": {
+      "NOP": {
+        "all_tcp_%": 87.39193083573487,
+        "syn_%": 100.0
+      },
+      "MSS": {
+        "all_tcp_%": 2.065321805955812,
+        "syn_%": 100.0
+      },
+      "Window Scale": {
+        "all_tcp_%": 2.065321805955812,
+        "syn_%": 100.0
+      },
+      "SACK permitted": {
+        "all_tcp_%": 2.065321805955812,
+        "syn_%": 100.0
+      },
+      "SACK": {
+        "all_tcp_%": 1.248799231508165,
+        "syn_%": 0.0
+      },
+      "Timestamps": {
+        "all_tcp_%": 87.39193083573487,
+        "syn_%": 100.0
+      },
+      "MPTCP": {
+        "all_tcp_%": 0.0,
+        "syn_%": 0.0
+      },
+      "TFO": {
+        "all_tcp_%": 0.0,
+        "syn_%": 0.0
+      }
+    },
+    "tcp_fsm": {
+      "SYN \u2192 SYN/ACK \u2192 ACK (3-way)": {
+        "FIN both ways (4-way close)": 15,
+        "FIN then RST": 9,
+        "RST abort": 8,
+        "still open at capture end": 11
+      },
+      "opened before capture": {
+        "FIN both ways (4-way close)": 9,
+        "FIN then RST": 9,
+        "RST abort": 2,
+        "still open at capture end": 8
+      }
+    },
+    "tcp_teardown": {
+      "graceful_FIN_close": 24,
+      "RST_close": 28,
+      "laptop_sends_first_FIN": 14,
+      "server_sends_first_FIN": 26
+    },
+    "tcp": {
+      "streams": 71,
+      "SYN": 43,
+      "SYN-ACK": 43,
+      "FIN": 96,
+      "RST": 46,
+      "handshake_success_%": 100.0,
+      "retransmission_%": 0.8165225744476465,
+      "fast_retransmission_%": 0.0,
+      "duplicate_ack_%": 4.154658981748319,
+      "out_of_order_%": 0.024015369836695485,
+      "lost_segment_%": 0.36023054755043227,
+      "handshake_rtt_ms": {
+        "n": 43,
+        "mean": 34.54904223597327,
+        "std": 26.15047418904617,
+        "min": 4.739046096801758,
+        "median": 25.963783264160156,
+        "p95": 100.8939504623413,
+        "max": 104.94303703308105
+      },
+      "ack_rtt_ms": {
+        "n": 1172,
+        "mean": 34.834738054607506,
+        "std": 43.770713042003905,
+        "min": 0.014,
+        "median": 24.679499999999997,
+        "p95": 127.34280000000001,
+        "max": 164.189
+      },
+      "window_size_B": {
+        "n": 4164,
+        "mean": 82737.5720461095,
+        "std": 75885.82734687022,
+        "min": 0.0,
+        "median": 84608.0,
+        "p95": 268032.0,
+        "max": 268544.0
+      }
+    },
+    "dns": {
+      "queries": 235,
+      "responses": 235,
+      "answered_%": 100.0,
+      "rcode": {
+        "NOERROR": 217,
+        "NXDOMAIN": 18
+      },
+      "qtype": {
+        "AAAA": 79,
+        "HTTPS": 70,
+        "A": 68,
+        "PTR": 18
+      },
+      "delay_ms": {
+        "n": 235,
+        "mean": 24.40082553191489,
+        "std": 18.713198160228004,
+        "min": 1.8539999999999999,
+        "median": 21.201999999999998,
+        "p95": 46.35459999999987,
+        "max": 153.334
+      }
+    },
+    "http": {
+      "requests": 0,
+      "methods": {},
+      "responses": 0,
+      "codes": {},
+      "ok_%": 0.0,
+      "delay_ms": {
+        "n": 0
+      }
+    },
+    "tls": {
+      "client_hello": 72,
+      "server_hello": 72,
+      "top_sni": {
+        "spclient.wg.spotify.com": 7,
+        "gue1-spclient.spotify.com": 5,
+        "gateway.icloud.com": 4,
+        "api.anthropic.com": 3,
+        "bam.nr-data.net": 3,
+        "main.vscode-cdn.net": 3,
+        "mask.icloud.com": 3,
+        "update.code.visualstudio.com": 2,
+        "swallow.apple.com": 2,
+        "tether.edge.apple": 2
+      }
+    },
+    "arp": {
+      "requests": 24,
+      "replies": 29,
+      "gratuitous": 1,
+      "unanswered": 1,
+      "resolution_ms": {
+        "n": 23,
+        "mean": 17.588066018146016,
+        "std": 45.381537729621215,
+        "min": 0.03600120544433594,
+        "median": 0.0782012939453125,
+        "p95": 99.71365928649898,
+        "max": 189.7869110107422
+      }
+    },
+    "icmp": {
+      "types": {},
+      "echo_rtt_ms": {
+        "n": 0
+      },
+      "icmpv6_types": {
+        "135": 91,
+        "136": 91,
+        "128": 18,
+        "129": 18,
+        "134": 3,
+        "1": 1
+      }
+    },
+    "hops": {
+      "hosts": 64,
+      "n": 64,
+      "mean": 10.640625,
+      "std": 5.289604022446833,
+      "min": 0.0,
+      "median": 9.5,
+      "p95": 18.0,
+      "max": 26.0,
+      "initial_ttl": {
+        "64": 44,
+        "255": 11,
+        "128": 9
+      }
+    },
+    "config": {
+      "interface": "en0",
+      "hardware_port": "Wi-Fi",
+      "mac": "2e:9b:f1:ed:87:46",
+      "ipv4": "192.168.1.215",
+      "netmask": "0xffffff00",
+      "ipv6_global": "2603:6081:24f0:19d0:1866:352:c520:593f",
+      "mtu": "1500",
+      "media": "autoselect",
+      "default_gateway": "192.168.1.1",
+      "default_route_interface": "en0",
+      "dns_servers": "192.168.1.1,2603:6081:24f0:19d0::1",
+      "start_time_local": "2026-12-07 15:58:39 EST",
+      "location": "Home, Raleigh NC, Wi-Fi",
+      "os": "macOS 26.6.2"
+    }
+  },
+  {
+    "scenario": "usb_browse",
+    "local_ip": "172.20.10.2",
+    "general": {
+      "packets": 190244,
+      "bytes": 219302177,
+      "duration_s": 599.9828538894653,
+      "avg_pkt_rate_pps": 317.0823945496426,
+      "avg_throughput_Mbps": 2.9241125885961,
+      "mean_frame_len_B": 1152.7416212863482,
+      "peak_1s_Mbps": 63.216256,
+      "down_up_byte_ratio": 54.555024007085585
+    },
+    "protocol_mix": {
+      "packets": {
+        "TCP": 169188,
+        "TLS": 16570,
+        "DNS": 1886,
+        "QUIC": 1357,
+        "MDNS": 484,
+        "ICMPv6": 304,
+        "HTTP": 210,
+        "SSDP": 73,
+        "UDP": 54,
+        "DHCP": 46,
+        "ICMP": 21,
+        "Other": 21,
+        "NBNS": 18,
+        "ARP": 12
+      },
+      "bytes": {
+        "TCP": 198493456,
+        "TLS": 19502684,
+        "DNS": 263769,
+        "QUIC": 658975,
+        "MDNS": 206468,
+        "ICMPv6": 28822,
+        "HTTP": 77065,
+        "SSDP": 14111,
+        "UDP": 6545,
+        "DHCP": 15732,
+        "ICMP": 2030,
+        "Other": 30198,
+        "NBNS": 1818,
+        "ARP": 504
+      },
+      "pkt_%": {
+        "TCP": 88.9321082399445,
+        "TLS": 8.709867328273164,
+        "DNS": 0.9913584659700174,
+        "QUIC": 0.7132945060028174,
+        "MDNS": 0.25441012594352513,
+        "ICMPv6": 0.15979478984882572,
+        "HTTP": 0.11038455877714934,
+        "SSDP": 0.03837177519396144,
+        "UDP": 0.028384600828409833,
+        "DHCP": 0.024179474779756523,
+        "ICMP": 0.011038455877714935,
+        "Other": 0.011038455877714935,
+        "NBNS": 0.009461533609469944,
+        "ARP": 0.006307689072979962
+      },
+      "byte_%": {
+        "TCP": 90.51139332739045,
+        "TLS": 8.893064476965954,
+        "DNS": 0.1202765077886117,
+        "QUIC": 0.30048721312967175,
+        "MDNS": 0.0941477202025222,
+        "ICMPv6": 0.013142596391097385,
+        "HTTP": 0.0351410100228964,
+        "SSDP": 0.006434500647934744,
+        "UDP": 0.0029844664971109703,
+        "DHCP": 0.007173663396875444,
+        "ICMP": 0.0009256634055210496,
+        "Other": 0.013770041142820027,
+        "NBNS": 0.0008289931385405263,
+        "ARP": 0.000229819879991433
+      }
+    },
+    "layer_counts": {
+      "Ethernet": 190244,
+      "IPv4": 30309,
+      "IPv6": 159923,
+      "ARP": 12,
+      "TCP": 185968,
+      "UDP": 3930,
+      "ICMP": 21,
+      "ICMPv6": 304,
+      "DNS": 1891,
+      "TLS": 16649,
+      "QUIC": 1363,
+      "HTTP": 210
+    },
+    "transport": {
+      "TCP pkt_%": 97.7523601269948,
+      "TCP byte_%": 99.43959881437931,
+      "UDP pkt_%": 2.0657681714009377,
+      "UDP byte_%": 0.5343166292416696,
+      "QUIC pkt_%": 0.7164483505393073,
+      "QUIC byte_%": 0.3018629404668427,
+      "non-TCP/UDP pkt_%": 0.1818717016042556,
+      "non-TCP/UDP byte_%": 0.026084556379027648
+    },
+    "app_mix": {
+      "packets": {
+        "News (CNN/BBC/NYT)": 154479,
+        "GitHub": 11635,
+        "Apple / iCloud": 7082,
+        "Wikipedia": 3726,
+        "Amazon / AWS": 2369,
+        "Other named web hosts": 4490,
+        "Plain-HTTP test sites": 1787,
+        "Reddit": 924,
+        "DNS": 1886,
+        "Local services (mDNS/SSDP/NTP)": 575,
+        "University site": 629,
+        "Network control (ARP/ICMP/DHCP)": 383,
+        "Unidentified TCP/UDP": 216,
+        "Other": 14,
+        "YouTube / Google Video": 28,
+        "Google (other)": 21
+      },
+      "bytes": {
+        "News (CNN/BBC/NYT)": 190798402,
+        "GitHub": 12976909,
+        "Apple / iCloud": 6646192,
+        "Wikipedia": 3173808,
+        "Amazon / AWS": 2119401,
+        "Other named web hosts": 1757277,
+        "Plain-HTTP test sites": 709287,
+        "Reddit": 363035,
+        "DNS": 263769,
+        "Local services (mDNS/SSDP/NTP)": 222397,
+        "University site": 151288,
+        "Network control (ARP/ICMP/DHCP)": 47088,
+        "Unidentified TCP/UDP": 20216,
+        "Other": 20132,
+        "YouTube / Google Video": 18319,
+        "Google (other)": 14657
+      },
+      "pkt_%": {
+        "News (CNN/BBC/NYT)": 81.2004583587393,
+        "GitHub": 6.115830197010156,
+        "Apple / iCloud": 3.722587834570341,
+        "Wikipedia": 1.9585374571602783,
+        "Amazon / AWS": 1.245242951157461,
+        "Other named web hosts": 2.360126994806669,
+        "Plain-HTTP test sites": 0.9393200311179327,
+        "Reddit": 0.48569205861945713,
+        "DNS": 0.9913584659700174,
+        "Local services (mDNS/SSDP/NTP)": 0.30224343474695653,
+        "University site": 0.33062803557536635,
+        "Network control (ARP/ICMP/DHCP)": 0.20132040957927713,
+        "Unidentified TCP/UDP": 0.11353840331363933,
+        "Other": 0.00735897058514329,
+        "YouTube / Google Video": 0.01471794117028658,
+        "Google (other)": 0.011038455877714935
+      },
+      "byte_%": {
+        "News (CNN/BBC/NYT)": 87.00251160753412,
+        "GitHub": 5.9173644226979105,
+        "Apple / iCloud": 3.0306092219048058,
+        "Wikipedia": 1.4472305033250992,
+        "Amazon / AWS": 0.9664295307018316,
+        "Other named web hosts": 0.8013039469279869,
+        "Plain-HTTP test sites": 0.32342907384818165,
+        "Reddit": 0.16554099232676564,
+        "DNS": 0.1202765077886117,
+        "Local services (mDNS/SSDP/NTP)": 0.10141121398899747,
+        "University site": 0.06898609127806332,
+        "Network control (ARP/ICMP/DHCP)": 0.021471743073485313,
+        "Unidentified TCP/UDP": 0.00921833074187859,
+        "Other": 0.009180027428546685,
+        "YouTube / Google Video": 0.008353314249133059,
+        "Google (other)": 0.00668347218459213
+      }
+    },
+    "top_hosts_MB": {
+      "www.cnn.com": 173.83,
+      "www.bbc.com": 16.74,
+      "github.com": 12.844,
+      "www.apple.com": 6.27,
+      "www.wikipedia.org": 3.174,
+      "www.amazon.com": 2.119,
+      "api.anthropic.com": 0.718,
+      "www.reddit.com": 0.363,
+      "httpforever.com": 0.33,
+      "www.nytimes.com": 0.228
+    },
+    "frame_formats": {
+      "Ethernet II frames": 190244,
+      "EtherType IPv6 %": 84.06204663484787,
+      "EtherType IPv4 %": 15.93164567607914,
+      "EtherType ARP %": 0.006307689072979962
+    },
+    "mtu": {
+      "interface_mtu_B (netinfo)": 1500,
+      "largest_IP_datagram_received_B": 1430.0,
+      "largest_IP_datagram_sent_B": 1480.0,
+      "largest_frame_B": 1494,
+      "sent_frames_gt_1514 (TSO)": 0,
+      "received_frames_at_1514_%": 0.0
+    },
+    "length_pdf": {
+      "0-99": 17.21,
+      "100-199": 1.86,
+      "200-299": 0.22,
+      "300-399": 0.23,
+      "400-499": 0.15,
+      "500-599": 0.08,
+      "600-699": 0.11,
+      "700-799": 0.02,
+      "800-899": 0.06,
+      "900-999": 0.09,
+      "1000-1099": 0.04,
+      "1100-1199": 0.04,
+      "1200-1299": 0.99,
+      "1300-1399": 0.05,
+      "1400-1499": 78.85,
+      ">=1500": 0.0
+    },
+    "length_stats": {
+      "n": 190244,
+      "mean": 1152.7416212863482,
+      "std": 526.0502102722882,
+      "min": 42.0,
+      "median": 1414.0,
+      "p95": 1444.0,
+      "max": 1494.0
+    },
+    "jumbo_frames_gt1514": 0,
+    "iat_ms": {
+      "n": 190243,
+      "mean": 3.15377098705059,
+      "std": 33.18289497422116,
+      "min": 0.00095367431640625,
+      "median": 0.007152557373046875,
+      "p95": 2.6420354843139577,
+      "max": 1365.1061058044434,
+      "cv": 10.521656490109907
+    },
+    "overhead": {
+      "tcp_header_bytes_%": 7.061083914458909,
+      "udp_header_bytes_%": 17.7369581691939,
+      "tcp_pure_ack_%": 16.41895379850297,
+      "header_bytes": 15606168.0,
+      "payload_bytes": 203638805.0,
+      "mean_ip_hdr_B": 20.0,
+      "mean_tcp_hdr_B": 32.01733631592532,
+      "ipv4_DF_set_%": 21.762512784981357
+    },
+    "tcp_options": {
+      "NOP": {
+        "all_tcp_%": 99.51765895207778,
+        "syn_%": 100.0
+      },
+      "MSS": {
+        "all_tcp_%": 0.6388195818635465,
+        "syn_%": 100.0
+      },
+      "Window Scale": {
+        "all_tcp_%": 0.6388195818635465,
+        "syn_%": 100.0
+      },
+      "SACK permitted": {
+        "all_tcp_%": 0.6388195818635465,
+        "syn_%": 100.0
+      },
+      "SACK": {
+        "all_tcp_%": 0.053772692076056096,
+        "syn_%": 0.0
+      },
+      "Timestamps": {
+        "all_tcp_%": 99.51765895207778,
+        "syn_%": 100.0
+      },
+      "MPTCP": {
+        "all_tcp_%": 0.0,
+        "syn_%": 0.0
+      },
+      "TFO": {
+        "all_tcp_%": 0.0,
+        "syn_%": 0.0
+      }
+    },
+    "tcp_fsm": {
+      "SYN \u2192 SYN/ACK \u2192 ACK (3-way)": {
+        "FIN both ways (4-way close)": 136,
+        "FIN then RST": 213,
+        "RST abort": 5,
+        "still open at capture end": 13
+      },
+      "SYN, no SYN/ACK (failed)": {
+        "FIN both ways (4-way close)": 0,
+        "FIN then RST": 0,
+        "RST abort": 12,
+        "still open at capture end": 66
+      },
+      "opened before capture": {
+        "FIN both ways (4-way close)": 1,
+        "FIN then RST": 1,
+        "RST abort": 0,
+        "still open at capture end": 3
+      }
+    },
+    "tcp_teardown": {
+      "graceful_FIN_close": 137,
+      "RST_close": 231,
+      "laptop_sends_first_FIN": 290,
+      "server_sends_first_FIN": 59
+    },
+    "tcp": {
+      "streams": 450,
+      "SYN": 821,
+      "SYN-ACK": 367,
+      "FIN": 967,
+      "RST": 383,
+      "handshake_success_%": 82.47191011235955,
+      "retransmission_%": 0.3511356792566463,
+      "fast_retransmission_%": 0.0,
+      "duplicate_ack_%": 0.09410221113309816,
+      "out_of_order_%": 0.0026886346038028047,
+      "lost_segment_%": 0.003764088445323927,
+      "handshake_rtt_ms": {
+        "n": 367,
+        "mean": 206.94402842820503,
+        "std": 878.3416522918129,
+        "min": 17.47608184814453,
+        "median": 37.374019622802734,
+        "p95": 153.26724052429194,
+        "max": 7126.120090484619
+      },
+      "ack_rtt_ms": {
+        "n": 27034,
+        "mean": 7.93182936302434,
+        "std": 108.37031879271035,
+        "min": 0.015000000000000001,
+        "median": 0.06899999999999999,
+        "p95": 39.3077,
+        "max": 7126.12
+      },
+      "window_size_B": {
+        "n": 185968,
+        "mean": 212968.70400821647,
+        "std": 369063.1977809129,
+        "min": 0.0,
+        "median": 134144.0,
+        "p95": 767232.0,
+        "max": 6300672.0
+      }
+    },
+    "dns": {
+      "queries": 943,
+      "responses": 948,
+      "answered_%": 100.0,
+      "rcode": {
+        "NOERROR": 877,
+        "NXDOMAIN": 71
+      },
+      "qtype": {
+        "AAAA": 457,
+        "A": 360,
+        "PTR": 71,
+        "HTTPS": 55
+      },
+      "delay_ms": {
+        "n": 943,
+        "mean": 23.826846235418877,
+        "std": 35.51733080157155,
+        "min": 1.019,
+        "median": 6.936999999999999,
+        "p95": 76.7685,
+        "max": 490.06100000000004
+      }
+    },
+    "http": {
+      "requests": 105,
+      "methods": {
+        "GET": 105
+      },
+      "responses": 105,
+      "codes": {
+        "200": 83,
+        "403": 22
+      },
+      "ok_%": 79.04761904761905,
+      "delay_ms": {
+        "n": 105,
+        "mean": 104.54444761904763,
+        "std": 90.25210860875526,
+        "min": 24.512,
+        "median": 98.572,
+        "p95": 166.36459999999997,
+        "max": 871.289
+      }
+    },
+    "tls": {
+      "client_hello": 284,
+      "server_hello": 284,
+      "top_sni": {
+        "www.reddit.com": 22,
+        "www.ncsu.edu": 22,
+        "www.apple.com": 22,
+        "www.nytimes.com": 22,
+        "www.amazon.com": 22,
+        "www.bbc.com": 22,
+        "www.cnn.com": 22,
+        "github.com": 22,
+        "www.github.com": 22,
+        "www.wikipedia.org": 22
+      }
+    },
+    "arp": {
+      "requests": 9,
+      "replies": 3,
+      "gratuitous": 0,
+      "unanswered": 2,
+      "resolution_ms": {
+        "n": 3,
+        "mean": 0.6326834360758463,
+        "std": 0.1951928019522355,
+        "min": 0.518798828125,
+        "median": 0.5211830139160156,
+        "p95": 0.8243799209594727,
+        "max": 0.8580684661865234
+      }
+    },
+    "icmp": {
+      "types": {
+        "Echo request": 10,
+        "Echo reply": 10,
+        "Time exceeded": 1
+      },
+      "echo_rtt_ms": {
+        "n": 10,
+        "mean": 16.1086,
+        "std": 16.809564044845953,
+        "min": 0.521,
+        "median": 12.4345,
+        "p95": 37.308499999999995,
+        "max": 37.745
+      },
+      "icmpv6_types": {
+        "135": 142,
+        "136": 142,
+        "1": 11,
+        "134": 8,
+        "143": 1
+      }
+    },
+    "hops": {
+      "hosts": 103,
+      "n": 103,
+      "mean": 10.339805825242719,
+      "std": 3.6823729509871503,
+      "min": 0.0,
+      "median": 9.0,
+      "p95": 17.0,
+      "max": 21.0,
+      "initial_ttl": {
+        "64": 87,
+        "255": 10,
+        "128": 6
+      }
+    },
+    "config": {
+      "interface": "en7",
+      "hardware_port": "iPhone USB",
+      "mac": "ee:81:50:a5:52:96",
+      "ipv4": "172.20.10.2",
+      "netmask": "0xfffffff0",
+      "ipv6_global": "2600:383:2b80:d39:14e0:7251:8d74:2e93",
+      "mtu": "1500",
+      "media": "autoselect <full-duplex>",
+      "default_gateway": "172.20.10.1",
+      "default_route_interface": "en7",
+      "dns_servers": "172.20.10.1,fe80::ec81:50ff:fe5a:b364%en7",
+      "start_time_local": "2026-12-07 15:45:18 EST",
+      "location": "Home, Raleigh NC, iPhone USB",
+      "os": "macOS 26.6.2"
+    }
+  }
+]
