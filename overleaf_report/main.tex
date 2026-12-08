@@ -39,54 +39,43 @@
 
 % =============================================================================
 \begin{abstract}
-I captured three 10-minute Wireshark traces on a laptop: scripted web browsing
-and YouTube streaming over home Wi-Fi, and the same browsing workload over USB
-tethering to an iPhone on a cellular network. A Python program analysed all
-424{,}014 packets. The application turned out to decide the transport protocol
-and packet sizes: browsing sent 99\% of its bytes over TCP in 1514-byte frames,
-while YouTube sent 97.5\% over QUIC in packets of about 1262 bytes. The
-interface mainly changed the first hop and the MTU. The cellular path reduced
-the path MTU to 1430 bytes and added 9\,ms to the median TCP handshake, but the
-USB link itself had a 25 times lower first-hop RTT and 40 times fewer duplicate
-ACKs than Wi-Fi. More than 83\% of all frames were IPv6, most TCP connections
-ended with a reset rather than a clean FIN exchange, and the servers were a
-median of 9 hops away on both networks.
+I captured three 10-minute Wireshark traces on a laptop. Two were recorded
+while browsing the web and streaming YouTube over home Wi-Fi, and the third
+while browsing over a cellular network through a USB-tethered iPhone. A Python
+script was used to analyze the 424{,}014 packets. The protocols and frame sizes
+were chosen by the applications: web browsing sent 99\% of its bytes over TCP
+in 1514-byte frames, while YouTube sent 97.5\% of its bytes over QUIC in
+1262-byte packets. The interface mainly changed the first hop and the MTU: the
+cellular path limited the path MTU to 1430 bytes and added 9\,ms to the median
+TCP handshake time. The first-hop RTT over Wi-Fi was 25 times larger than over
+the USB link, and the USB path had 40 times fewer duplicate ACKs than Wi-Fi.
+Over 83\% of the frames were IPv6, most TCP connections were closed abruptly
+with a reset (RST), and the servers were a median of 9 hops away on both
+networks.
 \end{abstract}
 
 % =============================================================================
 \section{Introduction}
 
-The goal of this project is to measure how the traffic a laptop produces
-depends on two things: the application that generates it and the network
-interface it leaves through. Following Option~3 (Wireshark-based data
-analysis), I captured live traffic, exported the decoded header fields with
-TShark, and computed the statistics with a Python program.
+The purpose of this project is to analyze the traffic of a laptop depending on
+what application generates the traffic and on which network interface the
+traffic is transmitted. Following Option~3 (Wireshark-based analysis), I
+captured the traffic in real time, exported the decoded fields using TShark and
+calculated the statistics with a Python script.
 
-The study compares three traces. Two of them keep the interface fixed (Wi-Fi)
-and change the application, from scripted web browsing to YouTube streaming.
-Two keep the workload fixed (scripted browsing) and change the interface, from
-Wi-Fi to USB tethering. Both Wi-Fi traces use a home network (WPA2, cable
-broadband), whereas the USB trace tethers the laptop to an iPhone that forwards
-the traffic over its cellular connection. The interface comparison therefore
-changes both the link (802.11 versus USB) and the access network behind it, and
-I try to separate the two effects where the data allows.
+The study uses three traffic traces. In two of them the network interface was
+kept fixed (Wi-Fi) and the application was changed: one is web browsing and the
+other is YouTube video streaming. In two traces the workload was kept fixed
+(scripted web browsing) and the network interface was changed (Wi-Fi to USB
+tethering). The Wi-Fi traces were generated over a home network (WPA2 with
+cable broadband). For USB tethering the laptop was connected to an iPhone,
+which forwarded the traffic over its cellular connection. Hence, comparing the
+two interfaces also changes the network (home broadband to cellular through the
+iPhone). Where possible I analyzed these two factors separately.
 
-The report addresses six groups of questions:
-\begin{enumerate}\setlength{\itemsep}{1pt}
-  \item \textbf{Protocol usage:} packet and byte shares of TCP, UDP, QUIC, TLS,
-        DNS, HTTP, ARP and ICMP, and the distribution of applications.
-  \item \textbf{Packet and header lengths:} length PDF/CDF, header overhead,
-        frame formats and MTU, and TCP/IP options (MSS, window scaling, SACK,
-        timestamps, DF bit).
-  \item \textbf{Signaling:} TCP handshakes and teardowns, ARP exchanges, ICMP
-        message types, and the protocol state machines actually observed.
-  \item \textbf{Performance:} throughput over time, inter-arrival times, DNS and
-        HTTP delays, the share of HTTP requests answered with 200~OK, TCP
-        handshake RTT, retransmissions and ARP resolution time.
-  \item \textbf{Path characteristics:} hop counts estimated from IP TTL values.
-  \item \textbf{Comparison:} browsing versus streaming, and Wi-Fi versus USB
-        tethering.
-\end{enumerate}
+The report covers protocol usage, packet and header lengths, signaling,
+performance, path length (hop count) and a comparison of browsing versus
+streaming and Wi-Fi versus USB tethering.
 
 % =============================================================================
 \section{Methodology}
@@ -113,25 +102,25 @@ Trace & Label & Interface & Access network & Workload & Duration\\
 \end{tabular}
 \end{table}
 
-The browsing workload (\code{generate.sh}) is identical in traces 1 and 3. It
-first flushes the ARP table and the DNS cache so that address resolution shows
-up in the trace. It then sends five ICMP echo requests each to the default
+The same browsing workload (\code{generate.sh}) is used in trace 1 and trace 3.
+First, it clears the ARP and DNS caches, which causes address resolution to
+appear in the trace. Then it sends five ICMP echo requests each to the default
 gateway and to 8.8.8.8, and runs a traceroute (15 hops, one probe per hop,
-1\,s timeout). For the rest of the ten minutes it loops over 14 web sites with
-\code{curl}: five plain-HTTP sites, so that HTTP requests and status codes are
-visible, and nine HTTPS sites. The DNS cache is flushed again after every round.
+1\,s timeout). During the rest of the ten-minute test it uses \code{curl} on 14
+web sites, five of which use plain HTTP and nine HTTPS. At the end of each round
+the DNS cache is cleared again.
 
-The streaming workload plays a single YouTube video in the browser, set to loop
-at a fixed quality with the tab in the foreground, after the same ARP and DNS
-flush. It sends no ping or traceroute, so the ICMP results cover traces~1 and~3
-only. Other network applications were closed during the captures. Because an
-SSH session to a remote machine remained in use, the capture filter
-\code{not port 22} kept its traffic out of the measured workload. Figure~\ref{fig:setup} summarises the measurement setup and the processing
-pipeline.
+The streaming workload consists of playing a single YouTube video in the
+browser on repeat at a fixed quality with the tab in focus. It sends no pings or
+traceroutes, so the ICMP results cover traces 1 and 3 only. Other network
+applications were closed during the captures. Because an SSH session to a
+remote machine remained in use, SSH traffic was excluded from the measurements
+with the capture filter \code{not port 22}. Figure~\ref{fig:setup} shows the
+measurement setup.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\linewidth]{image.png}
+\includegraphics[width=0.85\linewidth]{image.png}
 \caption{Measurement setup: the laptop reaches the Internet through home Wi-Fi
 (traces 1 and 2) or through USB tethering to an iPhone on a cellular network
 (trace 3). Each capture is exported with TShark and analysed in Python.}
@@ -172,36 +161,26 @@ The traces contain 154{,}226 packets (170\,MB) for \tr{wifi\_browse},
 
 \subsection{Processing pipeline}
 
-\begin{enumerate}\setlength{\itemsep}{1pt}
-  \item \textbf{Configuration record} (\code{netinfo.sh}): interface, IPv4 and
-        IPv6 addresses, MAC, MTU, default gateway, DNS servers, local time and
-        location are saved next to each trace.
-  \item \textbf{Capture} (\code{capture.sh}, \code{run\_all.sh}):
-        \code{tshark -i <if> -a duration:600 -w <label>.pcapng} runs while the
-        workload executes. For trace 3 the script switches Wi-Fi off so that all
-        traffic uses the USB interface.
-  \item \textbf{Field extraction} (\code{exports.sh}):
-        \code{tshark -2 -T fields} writes one row per packet with 64 header
-        fields. The two-pass option fills in TCP analysis fields such as
-        retransmissions and ACK RTTs.
-  \item \textbf{Analysis} (\code{analyze.py}): computes all statistics, writes
-        \code{summary.md} and \code{stats.json}, and draws the figures.
-\end{enumerate}
+For each trace, \code{netinfo.sh} recorded the configuration, \code{capture.sh}
+ran \code{tshark} for 600\,s while the workload executed, \code{exports.sh}
+exported 64 header fields per packet with \code{tshark -2 -T fields}, and
+\code{analyze.py} computed the statistics and figures.
 
-A few metrics need a definition. \emph{Direction} is decided by MAC address:
-the laptop's MAC is the source MAC of the packets sent from its IPv4 address,
-so frames from it are uplink and frames to it are downlink, which also
-classifies IPv6 and ARP. \emph{Applications} are identified per TCP or UDP flow
-from the TLS/QUIC Server Name Indication, the HTTP Host header, or the DNS answer
-that resolved the remote address, and the name is mapped to an application by
-keyword (for example, \code{googlevideo} maps to YouTube). \emph{Delays} are
-Wireshark's request--response times for DNS and HTTP, SYN to SYN/ACK for the
-handshake RTT, request to matching reply for ARP, and echo request to reply for
-ICMP. \emph{Hop counts} subtract each sender's most common received TTL from the
-nearest standard initial value above it (64, 128 or 255); the IPv6 hop limit is
-treated the same way. Finally, each TCP connection is classified by how it
-opened and how it closed, which gives the state-machine paths in
-Section~\ref{sec:signaling}.
+Some metrics need clarification. Packet \emph{direction} is decided by MAC
+address: the laptop's MAC is the source MAC of the packets sent from its IPv4
+address, so packets from that MAC are uplink and packets to it are downlink.
+This also classifies IPv6 and ARP packets. \emph{Applications} are identified
+per TCP/UDP flow from the TLS/QUIC Server Name Indication, the HTTP Host header,
+or the DNS answer that resolved the remote address, and are mapped to
+applications by keyword (e.g., \code{googlevideo} is categorized as YouTube).
+\emph{Delays} are the time between a DNS or HTTP request and its reply, between
+the SYN and SYN/ACK of the handshake, and between an ARP request and its reply,
+as measured by Wireshark; ICMP delays are the time between an echo request and
+its reply. To measure the \emph{hop count}, I take the most common TTL received
+from each remote host and subtract it from the nearest standard initial value
+above it (64, 128 or 255). I did the same for the IPv6 hop limit. Finally, each
+TCP connection is classified by how it was established and how it was closed,
+as shown in Section~\ref{sec:signaling}.
 
 % =============================================================================
 \section{Protocol usage and application distribution}
@@ -227,49 +206,40 @@ IPv6 frames (\% of packets)     & 83.2  & 98.1  & 84.1\\
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:protocols} shows the distribution of Wireshark's top-level
-protocol per packet. In the browsing traces TCP and TLS together carry about
-97\% of the packets and DNS another 1.0--1.3\%. In the streaming trace QUIC
-alone accounts for 92.5\% of the packets. HTTP (0.11\%), ARP (at most 0.07\%)
-and ICMP (at most 0.02\%) are rare everywhere, even though they matter a great
-deal for signaling (Section~\ref{sec:signaling}).
+Per packet, TCP and TLS together carry about 97\% of the browsing traffic and
+DNS another 1.0--1.3\%, while QUIC alone carries 92.5\% of the streaming
+packets. HTTP (0.11\%), ARP (at most 0.07\%) and ICMP (at most 0.02\%) are
+rare everywhere, even though they matter a great deal for signaling
+(Section~\ref{sec:signaling}).
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.75\linewidth]{fig1_protocol_mix.png}
-\caption{Protocol distribution (share of packets) per trace. QUIC dominates
-streaming; TCP and TLS dominate browsing.}
-\label{fig:protocols}
-\end{figure}
+One detail of the per-packet shares needs care. Wireshark only labels a TCP
+segment ``TLS'' if it can decode a TLS record header in the segment; otherwise,
+continuation segments are labeled ``TCP''. Therefore, the split between TCP and
+TLS differs between the two browsing traces (30.6\% and 8.7\% TLS) although the
+workload is identical. It is better to look at the combined share of TCP and TLS
+traffic, which is 96.6\% and 97.6\% respectively.
 
-One detail of this figure needs care. Wireshark labels a TCP segment ``TLS''
-only when it can decode a TLS record header inside it, and continuation segments
-stay ``TCP''. That is why the TCP/TLS split differs between the two browsing
-traces (30.6\% versus 8.7\% TLS) although the workload is the same. The
-combined TCP+TLS share, 96.6\% versus 97.6\%, is the number that means
-something.
-
-A clear surprise was how much of the traffic is IPv6: 83--98\% of all frames.
-Both the home ISP and the cellular network assign global IPv6 prefixes, and the
-browser, \code{curl} and the operating system all prefer IPv6 whenever a site
-publishes an AAAA record. This also explains why AAAA is the most common DNS
-query type (Section~\ref{sec:performance}).
+It was surprising to find that IPv6 was so heavily used (83--98\% of all
+frames). Both the home ISP and the cellular network assign IPv6 prefixes to
+clients, and the browser, \code{curl} and the OS use IPv6 by default if there is
+an AAAA record for the host name of a web site. Therefore, DNS queries for AAAA
+records are also the most common (Section~\ref{sec:performance}).
 
 To get the application distribution, each flow was named from its TLS/QUIC
 server name, HTTP Host header or DNS answer (Figure~\ref{fig:apps}). In both
-browsing traces \url{www.cnn.com} alone accounts for 86--87\% of the bytes: its
-home page is 7--8\,MB of HTML per fetch (132\,MB over 19 fetches on Wi-Fi,
-174\,MB over 22 fetches on USB), compared with tens of kilobytes for the
+browsing traces \url{www.cnn.com} alone accounts for 86--87\% of the bytes. Its
+home page is 7--8\,MB of HTML on each request (132\,MB in 19 requests on Wi-Fi,
+174\,MB in 22 requests on USB), compared with a few dozen kilobytes for the
 plain-HTTP test sites. GitHub (6\%), Apple (3\%) and Wikipedia (1.5\%) follow.
 The application shares agree within one percentage point between Wi-Fi and
 USB, which confirms that the scripted workload was reproduced on both
 interfaces. In the streaming trace the YouTube video servers
 (\code{*.googlevideo.com}) carry 96.6\% of the bytes. Background traffic from
-iCloud, VS Code and similar software stays below 3\% in every trace.
+other applications, such as iCloud and VS Code, stays below 3\% in each trace.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.65\linewidth]{fig2_application_mix.png}
+\includegraphics[width=0.6\linewidth]{fig2_application_mix.png}
 \caption{Application distribution (share of bytes), from TLS/QUIC server names,
 HTTP Host headers and DNS answers.}
 \label{fig:apps}
@@ -284,19 +254,18 @@ for TCP over the cellular path, and about 1262\,B for QUIC.
 
 \subsection{Packet-length distribution}
 
-Figure~\ref{fig:lengths} shows the frame-length CDFs. Small frames under
-100\,B, mostly ACKs and control messages, make up 13--25\% of each trace. The
-large mode holds 59\% of the Wi-Fi browsing frames at exactly 1514\,B, 79\% of
-the USB browsing frames at 1400--1499\,B and 81\% of the YouTube frames at
-1200--1299\,B. Almost nothing falls
-between 200 and 1200\,B: a frame is either a small acknowledgment or control
-message, or a full-size data segment. QUIC keeps its packets near 1250\,B
-because it has to avoid IP fragmentation on paths it knows nothing about,
-whereas TCP fills whatever MSS was negotiated during the handshake.
+Figure~\ref{fig:lengths} plots the cumulative distribution functions of the
+frame lengths. Frames shorter than 100 bytes, which are primarily control frames
+and ACKs, make up 13--25\% of each trace. In the Wi-Fi browsing trace, 59\% of
+the frames are full-size frames of exactly 1514 bytes. In the USB browsing trace,
+79\% of the frames are 1400--1499 bytes long, and in the YouTube trace 81\% are
+1200--1299 bytes long. Very few frames in any trace have a length between 200
+and 1200 bytes. QUIC limits packet lengths to roughly 1250 bytes to avoid
+possible IP fragmentation, while TCP fills each segment up to the negotiated MSS.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.75\linewidth]{fig3_length_cdf.png}
+\includegraphics[width=0.7\linewidth]{fig3_length_cdf.png}
 \caption{Frame-length CDF. The steps sit at about 1262\,B (QUIC),
 1414--1494\,B (TCP over the cellular path) and 1514\,B (TCP over Wi-Fi).}
 \label{fig:lengths}
@@ -304,23 +273,23 @@ whereas TCP fills whatever MSS was negotiated during the handshake.
 
 \subsection{Frame format and MTU}
 
-All captured frames are Ethernet~II. On macOS the Wi-Fi driver hands 802.11
-data frames to the capture as Ethernet~II frames with a 14-byte header (unless
-monitor mode is used), and the iPhone USB link is Ethernet-framed as well.
-EtherType 0x86DD (IPv6) accounts for 83--98\% of the frames, 0x0800 (IPv4) for
-2--17\%, and 0x0806 (ARP) for less than 0.07\%.
+All captured frames are Ethernet~II. On macOS, the Wi-Fi driver delivers 802.11
+data frames to the capture as Ethernet~II frames with a 14-byte header (except
+in monitor mode), and the iPhone USB link is also Ethernet-framed. EtherType
+0x86DD (IPv6) accounts for 83--98\% of the frames, 0x0800 (IPv4) for 2--17\%,
+and 0x0806 (ARP) for less than 0.07\%.
 
-Both links report an interface MTU of 1500\,B, but the paths behind them do
-not behave the same. On Wi-Fi the largest received IPv4 datagram is 1500\,B and
-the largest TCP payload 1448\,B (1500 minus 20 bytes of IP and 32 bytes of
-TCP), so 77.8\% of the received browsing frames are exactly 1514\,B long. Over
-the iPhone the largest received IPv4 datagram is only 1430\,B (a 1494-byte
-frame) and the largest TCP payload 1378\,B. The servers' SYN/ACKs show the same
-limit: over cellular they most often advertise an MSS of 1390\,B
-($=1430-40$), while over Wi-Fi they advertise 1432--1440\,B. The cellular
-network appears to clamp the MSS to fit a 1430-byte path MTU, so every
-full-size segment carries 70\,B (4.8\%) less payload. No frames larger than
-1514\,B appeared, so segmentation offload did not distort the measured lengths.
+Both interfaces use an MTU of 1500\,B. However, the paths behind them behave
+differently. Over Wi-Fi, the largest IPv4 datagram received is 1500\,B, with a
+largest TCP payload of 1448\,B (1500\,B = 1448\,B TCP payload + 32\,B TCP
+header + 20\,B IP header). Therefore, 77.8\% of the frames received while
+browsing are exactly 1514\,B long. Over the iPhone, the largest received IPv4
+datagram is 1430\,B and the largest TCP payload is 1378\,B. The servers' SYN/ACK
+packets reveal the same limit, advertising an MSS of 1390\,B ($=1430-40$) over
+cellular and 1432--1440\,B over Wi-Fi. The cellular network appears to limit the
+MSS to fit a 1430-byte path MTU, so every full-size segment carries 70\,B
+(4.8\%) less payload. Segmentation offload did not change the packet lengths,
+since no frame larger than 1514\,B was observed.
 
 \subsection{Header overhead}
 
@@ -328,31 +297,28 @@ Layer 2--4 headers take 7.4\% of all bytes in Wi-Fi browsing, 7.1\% over USB
 and 5.9\% for YouTube. Segments without payload (pure ACKs) are 24.5\%, 16.4\%
 and 57.9\% of the TCP segments, and the mean TCP header is 32\,B.
 
-For a full-size IPv6/TCP frame the headers cost $14+40+32=86$\,B, or 5.7\%.
-The many small ACK-only frames push the overall overhead up to about 7\%.
 YouTube has the lowest overhead because QUIC moves nearly all of its data in
-1262-byte packets with only an 8-byte UDP header, and the few TCP connections
-left in that trace mostly carry idle ACKs. No IPv4 options were used; every
-IPv4 header is exactly 20 bytes.
+1262-byte packets with only an 8-byte UDP header. No IPv4 options were used.
 
 \subsection{TCP/IP options}
 
-MSS, window scaling and SACK-permitted appear in 99.5--100\% of SYNs in every
+MSS, window scaling and SACK-permitted are seen in 99.5--100\% of SYNs in each
 trace, timestamps in 87--99.5\% of all TCP segments, and TCP Fast Open in at
 most 0.6\% of SYNs.
 
-As the TCP specification requires, MSS, window scaling and SACK-permitted only
-appear in SYN and SYN/ACK segments. Timestamps, on the other hand, are present
-in almost every segment, which is why the mean TCP header is 32 bytes (20 bytes
-plus the 12-byte option). The laptop always advertises a window-scale shift of
-6, while servers use shifts between 7 and 13. Actual SACK blocks appear in
-2.6\% of the Wi-Fi browsing segments but in only 0.05\% over USB, which matches
-the loss results in Section~\ref{sec:performance}.
+Per the TCP specification, MSS, window scaling and SACK-permitted are allowed
+only in SYN and SYN/ACK segments. Timestamps, on the other hand, appear in
+almost every segment, and as a result the average TCP header is 32 bytes (a
+20-byte header plus a 12-byte option). My laptop advertises a window-scale shift
+of 6, while servers use shifts between 7 and 13. SACK blocks occur in 2.6\% of
+the Wi-Fi browsing segments and in 0.05\% of the USB segments, which is
+consistent with the higher loss rate on Wi-Fi described in
+Section~\ref{sec:performance}.
 
-The Don't-Fragment bit is set on 97\% of IPv4 packets over Wi-Fi but on only
-22\% over the iPhone. A likely explanation is the cellular network's IPv6-only
-core: IPv4 traffic is translated (464XLAT), and translators commonly clear DF
-on small packets. I did not verify this further.
+The Don't Fragment bit is set on 97\% of the IPv4 packets over Wi-Fi but on
+only 22\% over the iPhone. A likely explanation is the cellular network's
+IPv6-only core: IPv4 traffic is translated (464XLAT), and translators commonly
+clear DF on small packets. I did not verify this further.
 
 % =============================================================================
 \section{Signaling: TCP, ARP and ICMP}
@@ -460,49 +426,25 @@ are in Table~\ref{tab:tcp}.}
 
 \subsection{ARP and IPv6 Neighbor Discovery}
 
-\begin{table}[H]
-\centering\small
-\caption{Address resolution messages.}
-\label{tab:arp}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
- & \tr{wifi\_browse} & \tr{wifi\_youtube} & \tr{usb\_browse}\\
-\midrule
-ARP requests / replies                         & 41 / 41 & 24 / 29 & 9 / 3\\
-Request--reply pairs matched                   & 23      & 23      & 3\\
-Unanswered requests                            & 2       & 1       & 2\\
-Gratuitous ARP                                 & 1       & 1       & 0\\
-ICMPv6 Neighbor Solicitation / Advertisement   & 61 / 61 & 91 / 91 & 142 / 142\\
-ICMPv6 Router Advertisements                   & 4       & 3       & 8\\
-\bottomrule
-\end{tabular}
-\end{table}
+The browsing traces contain 41 ARP requests and 41 replies on Wi-Fi and 9
+requests and 3 replies over USB; the YouTube trace has 24 requests and 29
+replies. Only 1--2 requests per trace went unanswered.
 
 Each ARP exchange followed the expected two-message state machine: a broadcast
 ``who-has'' request answered by a unicast ``is-at'' reply that fills the ARP
-cache. The cases with more replies than requests (29 versus 24 in trace~2) are
-unsolicited replies and replies to requests sent by other hosts. The flush at
-the start of each browsing trace produced the exchange with the gateway. Since
-most traffic is IPv6, the same job is done far more often by IPv6 Neighbor
-Discovery, where every Neighbor Solicitation (type 135) was matched by a
+cache. The cases with more replies than requests, such as 29 to 24 in trace~2,
+are unsolicited replies and replies to requests sent by other hosts. The flush
+done at the beginning of each browsing trace generated an exchange with the
+gateway. Since the majority of the traffic is IPv6, the same job is done far
+more often by IPv6 Neighbor Discovery (61--142 solicitations per trace, against
+9--41 ARP requests), and every Neighbor Solicitation (type 135) was matched by a
 Neighbor Advertisement (type 136).
 
 \subsection{ICMP message types}
 
-\begin{table}[H]
-\centering\small
-\caption{IPv4 ICMP messages in the browsing traces.}
-\label{tab:icmp}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-ICMP message & \tr{wifi\_browse} & \tr{usb\_browse}\\
-\midrule
-Echo request / Echo reply (types 8 / 0)         & 10 / 10 & 10 / 10\\
-Time Exceeded (type 11)                         & 9       & 1\\
-Destination Unreachable, port (type 3, code 3)  & 7       & 0\\
-\bottomrule
-\end{tabular}
-\end{table}
+Each browsing trace contains 10 echo requests and 10 echo replies (types 8 and
+0). Wi-Fi also shows 9 Time Exceeded messages (type 11) and 7 Port Unreachable
+messages (type 3, code 3); USB shows only 1 Time Exceeded message.
 
 All ten pings (five to the gateway and five to 8.8.8.8) were answered on both
 interfaces. The traceroute shows the clearest difference between them. On home
@@ -563,7 +505,7 @@ whole ten minutes.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.78\linewidth]{fig4_throughput.png}
+\includegraphics[width=0.7\linewidth]{fig4_throughput.png}
 \caption{Throughput in 5-s bins; the dashed line is the 10-minute mean. Browsing
 is on--off, while streaming fetches segments at regular intervals.}
 \label{fig:throughput}
@@ -589,7 +531,7 @@ the most frequent query type (45\% on Wi-Fi), followed by A, PTR and HTTPS
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.78\linewidth]{fig5_delay_cdf.png}
+\includegraphics[width=0.7\linewidth]{fig5_delay_cdf.png}
 \caption{Request--response delay CDFs per trace (log scale). The iPhone's DNS
 cache gives the lowest DNS delays, and the cellular path the highest handshake
 RTTs.}
@@ -630,25 +572,8 @@ the nearest standard initial value above it. Most hosts start at 64 (Linux and
 other Unix servers, 69--84\% of the hosts), followed by 255 (routers and network
 equipment) and 128 (Windows hosts and some CDNs).
 
-\begin{table}[H]
-\centering\small
-\caption{Estimated hop counts to remote hosts.}
-\label{tab:hops}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Hops & \tr{wifi\_browse} & \tr{wifi\_youtube} & \tr{usb\_browse}\\
-\midrule
-Hosts measured              & 123 & 64  & 103\\
-0--4 hops                   & 8   & 7   & 3\\
-5--9 hops                   & 58  & 25  & 50\\
-10--14 hops                 & 33  & 14  & 38\\
-15 hops or more             & 24  & 18  & 12\\
-\midrule
-Median / mean               & 9 / 10.4 & 9.5 / 10.6 & 9 / 10.3\\
-95th percentile / maximum   & 18 / 22  & 18 / 26    & 17 / 21\\
-\bottomrule
-\end{tabular}
-\end{table}
+The hop count was measured for 123 hosts in Wi-Fi browsing, 64 in YouTube and
+103 over USB. Most were 5--14 hops away; the mean was 10.3--10.6 hops and the maximum 21--26.
 
 Hosts at 0 hops are on the local link: the home router, other LAN devices or
 the iPhone. The ping replies give a cross-check on one known destination:
@@ -675,25 +600,11 @@ the application decides \emph{what} is sent, and the interface decides
 
 \subsection{Browsing versus streaming (both on Wi-Fi)}
 
-\begin{table}[H]
-\centering\small
-\caption{Browsing versus streaming.}
-\label{tab:cmp-app}
-\begin{tabularx}{\linewidth}{@{}l X X@{}}
-\toprule
-Property & Browsing & YouTube streaming\\
-\midrule
-Transport          & TCP, 99.2\% of bytes & QUIC/UDP, 97.5\% of bytes\\
-Connections        & 383 TCP streams, about one per page fetch & 71 TCP streams; video over a few long-lived QUIC connections\\
-Dominant packet size & 1514\,B (59\% of frames) & 1262\,B (81\% of frames)\\
-Traffic pattern    & 10--15\,Mbps bursts per round, idle in between & Periodic segment fetches at 1--5\,Mbps\\
-Mean / peak throughput & 2.27 / 62.7\,Mbps & 1.13 / 52.2\,Mbps\\
-DNS queries in 10 min & 1032 & 235\\
-Header overhead    & 7.4\% & 5.9\%\\
-Who closes TCP first & Laptop (246 vs.\ 62) & Server (26 vs.\ 14)\\
-\bottomrule
-\end{tabularx}
-\end{table}
+Browsing used TCP for 99.2\% of its bytes over 383 short connections, mostly in
+1514-byte frames, with 10--15\,Mbps bursts per round and 1032 DNS queries.
+Streaming used QUIC for 97.5\% of its bytes over a few long-lived connections,
+mostly in 1262-byte packets, with periodic segment fetches and only 235 DNS
+queries.
 
 Browsing creates many short TCP connections, each with its own DNS lookup,
 handshake, TLS setup and teardown, so signaling makes up a visible share of its
@@ -704,27 +615,10 @@ teardown, so loss and RTT for YouTube could not be measured from the headers.
 
 \subsection{Wi-Fi versus iPhone USB tethering (both browsing)}
 
-\begin{table}[H]
-\centering\small
-\caption{Wi-Fi versus USB tethering.}
-\label{tab:cmp-if}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Property & Wi-Fi (home broadband) & iPhone USB (cellular)\\
-\midrule
-Path MTU / max TCP payload   & 1500 / 1448\,B & 1430 / 1378\,B\\
-Dominant frame size          & 1514\,B        & 1414--1494\,B\\
-First-hop ping RTT           & 14.9\,ms       & 0.6\,ms\\
-Handshake RTT, median        & 28.8\,ms       & 37.4\,ms\\
-Ping to 8.8.8.8 / hops       & 30.0\,ms / 16  & 31.6\,ms / 13\\
-DNS delay, median            & 21.5\,ms       & 6.9\,ms (iPhone cache)\\
-Duplicate ACKs / out-of-order & 3.76\% / 0.37\% & 0.09\% / 0.003\%\\
-ARP requests                 & 41             & 9\\
-Routers answering traceroute & 5 (home router + 4 ISP) & 1 (the iPhone)\\
-Application mix              & CNN 86\%, GitHub 6.6\% & CNN 87\%, GitHub 5.9\%\\
-\bottomrule
-\end{tabular}
-\end{table}
+Over Wi-Fi the path MTU was 1500\,B, the first-hop ping 14.9\,ms and the median
+handshake RTT 28.8\,ms. Over the iPhone the path MTU was 1430\,B, the first-hop
+ping 0.6\,ms and the median handshake RTT 37.4\,ms, with far fewer duplicate
+ACKs (0.09\% versus 3.76\%).
 
 The workload was reproduced closely: the application shares, the DNS query mix
 and the HTTP status codes all agree between the two traces, so the differences
@@ -794,12 +688,10 @@ essential.
 % =============================================================================
 \section*{Use of AI tools}
 
-The project idea, the proposal and all experiments (the three traffic captures)
-were carried out by the author. An AI assistant (Claude, by Anthropic) was used
-to help develop and debug the capture and analysis scripts, to assist with the
-data analysis, and to draft and edit the report text, including grammar and
-wording. The author reviewed the scripts, results and text, and is responsible
-for the final content.
+All experiments (the three traffic captures) were carried out by the author.
+An AI assistant (Claude, by Anthropic) was used to help develop and debug the
+capture and analysis scripts, to assist with the data analysis, and to draft
+the report text, which the author then revised and edited.
 
 % =============================================================================
 \appendix
@@ -814,6 +706,5 @@ sudo ./run_all.sh                 # guided: 3 captures x 10 min, then export + a
 python3 analyze.py captures/wifi_browse.tsv captures/wifi_youtube.tsv \
                    captures/usb_browse.tsv --out results
 \end{lstlisting}
-
 
 \end{document}
