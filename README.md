@@ -45,7 +45,6 @@ the author's own traffic.
 
 ## Reproducing
 
-Requirements: macOS, Wireshark (for `tshark`), Python 3 with
 `pandas numpy matplotlib`.
 
 ```bash
