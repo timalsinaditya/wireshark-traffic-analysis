@@ -55,12 +55,3 @@ sudo ./run_all.sh            # 3 traces x 10 min; follow the prompts
 ./exports.sh captures/*.pcapng
 python3 analyze.py captures/wifi_browse.tsv captures/wifi_youtube.tsv captures/usb_browse.tsv --out results
 ```
-
-## Use of AI tools
-
-The project idea, the proposal and all experiments (the three traffic captures)
-were carried out by the author. An AI assistant (Claude, by Anthropic) was used
-to help develop and debug the capture and analysis scripts, to assist with the
-data analysis, and to draft and edit the report text, including grammar and
-wording. The author reviewed the scripts, results and text, and is responsible
-for the final content.
