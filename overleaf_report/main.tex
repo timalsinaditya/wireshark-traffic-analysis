@@ -618,6 +618,7 @@ QUIC encrypts its packet numbers and acknowledgments.
 
 % =============================================================================
 \section{Path characteristics: hop counts from TTL}
+\label{sec:hops}
 
 The servers the laptop talked to were a median of 9 router hops away on both
 networks, so the access network changes the first hops but not the typical path
@@ -737,33 +738,29 @@ browsing.
 % =============================================================================
 \section{Challenges and troubleshooting}
 
-It took four capture sessions to obtain three clean traces. Most of the
-problems were invisible until the analysis was run, which is why the scripts
-now check each trace before it is used. Table~\ref{tab:challenges} lists them.
+Three problems affected the measurements directly, and two more limited what
+could be measured:
 
-\begin{table}[H]
-\centering\small
-\caption{Problems encountered and how they were resolved.}
-\label{tab:challenges}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
-\toprule
-Problem & How it showed up & Resolution\\
-\midrule
-Capture needs root & \code{/dev/bpf*} is readable only by root on macOS; capture files were root-owned & Captures run through \code{sudo}; the script hands the files back to the user, even when interrupted\\
-Traceroute looked stuck & Over the iPhone hotspot every hop after the first printed \code{* * *}; the first run was cancelled because this looked like a hang & Carriers do not return Time Exceeded. Traceroute was shortened (15 hops, 1 probe, 1\,s wait) and hop counts are estimated from TTLs\\
-Changing networks & Attempts ran on an iPhone hotspot, on campus Wi-Fi and finally at home & All three final traces captured on one afternoon at one location, 15:16--16:08 EST\\
-VPN tunnel & 20\% of the campus-Wi-Fi attempt was a DTLS tunnel to a university server & Disconnected the Cisco VPN; its background agent still caused a few failed connections\\
-Background download & In the first YouTube trace 355 of 385\,MB (92\%) came from \code{desktop.docker.com}, a Docker Desktop update & Detected in the per-host byte table; quit Docker, Spotify and other apps and re-captured trace 2\\
-Video stopped & The same trace showed YouTube traffic only in the first minute & Set the video to loop; the re-capture shows segments in all 10 minutes\\
-iPhone USB link down & \code{en7} was ``inactive'', then DHCP reported ``no server'' & Enabled Personal Hotspot, trusted the computer, re-plugged and brought the interface up\\
-SSH during captures & Remote-terminal traffic would mix into the measurements & Capture filter \code{not port 22}; the SSH session dropped when Wi-Fi was switched off\\
-SSDP counted as HTTP & The YouTube trace showed 121 ``HTTP requests'' with only 2 answers & SSDP uses HTTP syntax over UDP; the analysis now counts HTTP over TCP only\\
-Encryption & HTTPS and QUIC hide status codes; QUIC also hides loss and RTT & Plain-HTTP sites added to the workload; QUIC limits stated in the analysis\\
-Unreachable or blocking sites & neverssl.com often refused connections; columbia.edu answered 403 to \code{curl} & Reported as findings rather than removed, since they are real behavior\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{Traceroute blocked on the cellular network.} Over the iPhone,
+        every hop after the phone timed out, because the carrier does not
+        return ICMP Time Exceeded messages. Hop counts were therefore
+        estimated from received TTL values (Section~\ref{sec:hops}), which works on any path.
+  \item \textbf{Background traffic.} In the first YouTube capture, 355 of
+        385\,MB (92\%) came from a Docker Desktop update downloading in the
+        background, and the video stopped after the first minute. This was
+        found from the per-host byte counts; trace~2 was captured again with
+        other applications closed and the video set to loop.
+  \item \textbf{USB tethering not connecting.} The iPhone USB interface stayed
+        inactive and DHCP received no answer until Personal Hotspot was enabled
+        and the computer was trusted on the phone.
+  \item \textbf{Encryption.} HTTPS hides HTTP status codes, so plain-HTTP sites
+        were added to the workload to measure them. QUIC also hides loss, RTT
+        and connection teardown, so these could only be measured for TCP.
+  \item \textbf{Unreachable and blocking sites.} neverssl.com often refused
+        connections and www.columbia.edu answered \code{curl} with 403
+        Forbidden. Both were kept in the data, since they are real behavior.
+\end{itemize}
 
 % =============================================================================
 \section{Conclusion}
