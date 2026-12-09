@@ -10,3 +10,6 @@ overleaf_report/*.backup.tex
 __pycache__/
 *.pyc
 .DS_Store
+
+# Report source (kept locally / on Overleaf only)
+overleaf_report/

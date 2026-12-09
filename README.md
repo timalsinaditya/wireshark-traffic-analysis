@@ -23,7 +23,6 @@ applications (web browsing vs. YouTube streaming) and network interfaces
   The USB link itself is a faster, cleaner first hop than Wi-Fi.
 - Over 83% of frames were IPv6, and most TCP connections ended with a RST.
 
-The full report is in [`overleaf_report/main.tex`](overleaf_report/main.tex).
 
 ## Repository layout
 
@@ -37,7 +36,6 @@ The full report is in [`overleaf_report/main.tex`](overleaf_report/main.tex).
 | `analyze.py` | All statistics and figures (pandas, NumPy, Matplotlib) |
 | `captures/*.netinfo.txt` | Configuration recorded for each trace |
 | `results/` | `summary.md` (all tables), `stats.json`, figures |
-| `overleaf_report/` | LaTeX source of the report and its figures (compile with pdfLaTeX) |
 
 The raw traces (`captures/*.pcapng`, `*.tsv`, about 600 MB) are not included:
 they exceed GitHub's file-size limit and contain the full packet contents of
